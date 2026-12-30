@@ -1,0 +1,9 @@
+{
+  "name": "Mahila Sabha · C.C. Church Sec-6 Bhilai",
+  "short_name": "Mahila Sabha",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#4a1d3f",
+  "background_color": "#f8f5f1",
+  "icons": [{"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%234a1d3f'/%3E%3Ctext x='96' y='132' font-size='108' text-anchor='middle' fill='%23c29647'%3E%E2%9C%9D%3C/text%3E%3C/svg%3E", "sizes": "192x192", "type": "image/svg+xml"}]
+}

@@ -1,0 +1,9 @@
+# Replace with your church's domain, then: sudo caddy reload --config /etc/caddy/Caddyfile
+womenswing.yourchurch.org {
+    encode gzip
+    reverse_proxy 127.0.0.1:8000
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        -Server
+    }
+}

@@ -1,0 +1,25 @@
+[Unit]
+Description=Mahila Sabha — Christian Community Church, Sector-6, Bhilai
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/mahila-sabha
+Environment=PRODUCTION=1
+Environment=HOST=127.0.0.1
+Environment=PORT=8000
+Environment=SECRETARY_PHONE=REPLACE_WITH_10_DIGIT_MOBILE
+Environment=SECRETARY_NAME=Secretary of Women's Wing
+Environment=DB_PATH=/srv/mahila-sabha/data/app.db
+ExecStart=/usr/bin/python3 /srv/mahila-sabha/server.py
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/mahila-sabha/data
+
+[Install]
+WantedBy=multi-user.target
