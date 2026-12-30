@@ -19,7 +19,7 @@ SECURE_COOKIES = os.environ.get("SECURE_COOKIES", "1" if PRODUCTION else "0") ==
 SECRETARY_PHONE = re.sub(r"\D", "", os.environ.get("SECRETARY_PHONE", ""))[-10:]
 SECRETARY_NAME = os.environ.get("SECRETARY_NAME", "Secretary of Women's Wing")
 LOCK_DAYS = int(os.environ.get("LOCK_DAYS", "7"))
-CRED_FILE = ROOT / "data" / "first_run_credentials.txt"
+CRED_FILE = DB.parent / "first_run_credentials.txt"
 if len(SECRETARY_PHONE) != 10:
     raise SystemExit("Set SECRETARY_PHONE=<10-digit mobile of Secretary> before starting the server.")
 
@@ -122,6 +122,9 @@ def init():
         f"{code} | {name} | {phone} | password={pw} | recovery={rec}" for code, name, phone, pw, rec in creds) + "\n")
     CRED_FILE.chmod(0o600)
     print(f"First-run credentials written to {CRED_FILE} (chmod 600) — distribute privately, then delete the file.")
+    print("FIRST-RUN CREDENTIALS (one-time passwords, shown once):")
+    for code, name, phone, pw, rec in creds:
+        print(f"  {code} | {name} | {phone} | password={pw} | recovery={rec}")
 
 
 def eligible(c, aid):
@@ -776,8 +779,8 @@ if __name__ == "__main__":
     mc.execute("CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL)")
     mc.commit()
     mc.close()
-    port = int(os.environ.get("PORT", sys.argv[1] if len(sys.argv) > 1 else 8000))
-    host = os.environ.get("HOST", sys.argv[2] if len(sys.argv) > 2 else "127.0.0.1")
+    port = int(os.environ.get("PORT") or (sys.argv[1] if len(sys.argv) > 1 else 8000))
+    host = os.environ.get("HOST") or (sys.argv[2] if len(sys.argv) > 2 else ("0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"))
     srv = ThreadingHTTPServer((host, port), Handler)
     srv.fails = {}
     print(f"Mahila Sabha dashboard → http://{host}:{port} (production={PRODUCTION})")
